@@ -50,6 +50,30 @@ header nav a {
 header nav a:hover {
     color: #d4a373;
 }
+    /* Logo & Nama Brand di Kiri Atas Header */
+.brand-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.brand-teks {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-teks h1 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.brand-teks span {
+    font-size: 0.75rem;
+    color: #d4a373;
+    font-weight: 500;
+}
 
 /* 2. Hero Banner */
 .hero {
