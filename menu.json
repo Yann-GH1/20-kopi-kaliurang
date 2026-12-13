@@ -1,0 +1,53 @@
+[
+    {"id": 1, "nama": "Latte (Ice/Hot)", "kategori": "coffee", "harga": 20,"deskripsi": "Milk with espresso"},
+    {"id": 2, "nama": "Espresso", "kategori": "coffee", "harga": 17,"deskripsi": "Pure extract coffee"},
+    {"id": 3, "nama": "Americano (Ice/Hot)", "kategori": "coffee", "harga": 17,"deskripsi": "Mineral water with espresso"},
+    {"id": 4, "nama": "Americano Honey (Ice/Hot)", "kategori": "coffee", "harga": 20,"deskripsi": "Mineral water with espresso"},
+    {"id": 5, "nama": "Nembo Presso", "kategori": "coffee", "harga": 20,"deskripsi": "Espresso with lemon, honey & soda"},
+
+    {"id": 6, "nama": "Baqa (Ice/Hot)", "kategori": "coffee-milk", "harga": 20,"deskripsi": "Espresso with milk & brown sugar"},
+    {"id": 7, "nama": "Kawa (Ice/Hot)", "kategori": "coffee-milk", "harga": 20,"deskripsi": "Espresso double shot with condenssed milk & milk"},
+    {"id": 8, "nama": "Saffiya (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Espresso with honey & milk"},
+    {"id": 9, "nama": "Saffiya (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Espresso with honey & milk"},
+    {"id": 10, "nama": "Salted (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Espresso with milk & salted caramel syrup"},
+    {"id": 11, "nama": "Salted (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Espresso with milk & salted caramel syrup"},
+    {"id": 12, "nama": "Caramel Mac (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Coffee milk with caramel sauce"},
+    {"id": 13, "nama": "Caramel Mac (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Coffee milk with caramel sauce"},
+    {"id": 14, "nama": "Sauce Salted Caramel (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Espresso with salted caramel sauce, milk & caramel sauce"},
+    {"id": 15, "nama": "Sauce Salted Caramel (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Espresso with salted caramel sauce, milk & caramel sauce"},
+    {"id": 16, "nama": "Kahava (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Coffee milk with kahava syrup"},
+    {"id": 17, "nama": "Kahava", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Coffee milk with kahava syrup"},
+    {"id": 18, "nama": "Banana (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Coffee milk with banana syrup"},
+    {"id": 19, "nama": "Banana (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Coffee milk with banana syrup"},
+    {"id": 20, "nama": "Irish (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Coffee milk with irish syrup"},
+    {"id": 21, "nama": "Irish (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Coffee milk with irish syrup"},
+    {"id": 22, "nama": "Avocado (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Espresso with milk, avocado & condenssed milk"},
+    {"id": 23, "nama": "Avocado (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Espresso with milk, avocado & condenssed milk"},
+    {"id": 24, "nama": "Chocolate Coffee (Ice)", "kategori": "coffee-milk", "harga": 24,"deskripsi": "Espresso with milk & chocolate"},
+    {"id": 25, "nama": "Chocolate Coffee (Hot)", "kategori": "coffee-milk", "harga": 22,"deskripsi": "Espresso with milk & chocolate"},
+    {"id": 26, "nama": "Fluffy Cloud", "kategori": "coffee-milk", "harga": 27,"deskripsi": "Espresso with salt flavour & topping salty cheese"},
+    {"id": 27, "nama": "Caramel Bliss", "kategori": "coffee-milk", "harga": 27,"deskripsi": "Espresso with caramel flavour & topping salty chesee"},
+    
+    {"id": 28, "nama": "Red Velvet (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with red velvet & butterscotch syrup"},
+    {"id": 29, "nama": "Red Velvet (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with red velvet & butterscotch syrup"},
+    {"id": 30, "nama": "Matcha (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with matcha"},
+    {"id": 31, "nama": "Matcha (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with matcha"},
+    {"id": 32, "nama": "Chocolate (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with chocolate & condensed milk"},
+    {"id": 33, "nama": "Chocolate (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with chocolate & condensed milk"},
+    {"id": 34, "nama": "Taro (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with taro"},
+    {"id": 35, "nama": "Taro (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with taro"},
+    {"id": 36, "nama": "Cookies (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with cookies & regal biscuit"},
+    {"id": 37, "nama": "Cookies (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with cookies & regal biscuit"},
+    {"id": 38, "nama": "Charcoal (Ice)", "kategori": "non-coffee", "harga": 26,"deskripsi": "Milk with charcoal & butterscotch syrup"},
+    {"id": 39, "nama": "Charcoal (Hot)", "kategori": "non-coffee", "harga": 24,"deskripsi": "Milk with charcoal & butterscotch syrup"},
+
+    {"id": 40, "nama": "West Coast", "kategori": "soda", "harga": 24,"deskripsi": "Soda with lemon & green apple syrup"},
+    {"id": 41, "nama": "Orgy Honey", "kategori": "soda", "harga": 24,"deskripsi": "Soda with lemon pressed & honey"},
+   
+    {"id": 42, "nama": "Signature Tea", "kategori": "tea", "harga": 20,"deskripsi": "Mineral water with tea and sugar"},
+    {"id": 43, "nama": "Lychee Tea", "kategori": "tea", "harga": 23,"deskripsi": "Mineral water with lychee tea and lychee fruit"},
+  
+    {"id": 44, "nama": "Cinnatwist", "kategori": "pastry", "harga": 19,"deskripsi": "Palm sugar with cinnamon and butter"},
+    {"id": 45, "nama": "Chocotwist", "kategori": "pastry", "harga": 22,"deskripsi": "Palm sugar with cinnamon, butter & chocochips"}
+
+]

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Kopi Kaliurang</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <header>
+        <h1>20 Kopi Kaliurang</h1>
+        <nav>
+            <a href="#menu">Daftar Menu</a>
+            <a href="#keranjang">Keranjang</a>
+        </nav>
+    </header>
+
+  <section class="hero">
+        <div class="hero-konten">
+            <span class="badge-lokasi">Jl. Kaliurang No.11, Sleman</span>
+            <h2>Nikmati Racikan Kopi & Pastry Hangat Setiap Hari</h2>
+            <p>Pilih menu favoritmu, atur catatan sesuai selera, dan pesan langsung tanpa antre.</p>
+            <a href="#menu" class="btn-hero">Mulai Pesan Sekarang</a>
+        </div>
+    </section>
+
+    <main class="layout-utama">
+
+
+        <section id="menu">
+            <h2>Daftar Menu Kami</h2>
+
+            <div class="kategori-filter">
+                <button type="button" data-filter="semua">Semua</button>
+                <button type="button" data-filter="coffee">Coffee</button>
+                <button type="button" data-filter="coffee-milk">Coffee Milk</button>
+                <button type="button" data-filter="non-coffee">Non Coffee</button>
+                <button type="button" data-filter="soda">Soda</button>
+                <button type="button" data-filter="tea">Tea</button>
+                <button type="button" data-filter="pastry">Pastry</button>
+            </div>
+
+            <div class="daftar-menu" id="wadah-menu"></div>
+        </section>
+        
+        <section id="keranjang">
+            <h2>Keranjang Pesanan</h2>
+
+            <ul id="daftar-keranjang">
+                <li>Belum ada pesanan yang dipilih</li>
+            </ul>
+
+            <p><strong>Total Bayar: Rp <span id="total-harga">0</span></strong></p>
+
+            <div class="form-pemesan">
+                <label for="nama-pemesan">Nama Pemesan</label>
+                <input type="text" id="nama-pemesan" placeholder="Contoh: Alex">
+
+                <label for="catatan-pesanan">No. Meja / Tipe Pemesan:</label>
+                <input type="text" id="catatan-pesanan" placeholder="Contoh: Meja 4 / Take Away">
+            </div>
+
+            <button type="button" id="btn-whatsapp">Pesan Sekarang via WhatsApp</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 20 Kopi Kaliurang. Simulasi Website UMKM</p>
+    </footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
