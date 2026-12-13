@@ -243,3 +243,23 @@ btnWhatsapp.addEventListener("click", () => {
 
     window.open(urlWhatsApp, "_blank");
 });
+
+// 7. Cek Status Jam Buka Otomatis (07.00 - 23.00)
+function cekStatusBuka() {
+    const statusEl = document.getElementById("status-toko");
+    if (!statusEl) return;
+
+    const jamSekarang = new Date().getHours();
+    const jamBuka = 7;   // 07.00 pagi
+    const jamTutup = 23; // 23.00 malam
+
+    if (jamSekarang >= jamBuka && jamSekarang < jamTutup) {
+        statusEl.textContent = "● Sedang Buka";
+        statusEl.classList.add("status-buka");
+    } else {
+        statusEl.textContent = "● Tutup";
+        statusEl.classList.add("status-tutup");
+    }
+}
+
+cekStatusBuka();

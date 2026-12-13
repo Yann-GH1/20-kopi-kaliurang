@@ -99,6 +99,36 @@ header nav a:hover {
     margin-bottom: 1rem;
 }
 
+/* Info Jam Buka & Status Buka/Tutup */
+.info-jam-buka {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    color: #f3e5d8;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.status-buka {
+    background-color: #25d366;
+    color: #112a1a;
+}
+
+.status-tutup {
+    background-color: #ef5350;
+    color: #ffffff;
+}
+
 .hero h2 {
     color: #ffffff;
     font-size: 2rem;
