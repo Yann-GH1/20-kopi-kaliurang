@@ -16,12 +16,16 @@ Website simulasi sistem pemesanan mandiri (self-order) untuk UMKM kedai kopi lok
 - **JSON** (Penyimpanan Data Menu Terstruktur)
 
 ## Struktur Folder
+
+```text
 ├── index.html       # Kerangka utama halaman web
 ├── menu.json        # Data 45 daftar menu & harga
 ├── css/
 │   └── style.css    # Pengaturan tampilan & tata letak responsif
 └── js/
     └── script.js    # Logika filter, sinkronisasi keranjang, & integrasi WhatsApp
+```
+
 
 ## Cara Menjalankan di Lokal
 1. *Clone* atau unduh repository ini ke komputer Anda.
