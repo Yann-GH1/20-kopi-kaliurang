@@ -343,3 +343,71 @@ footer {
     font-size: 0.9rem;
     margin-top: 3rem;
 }
+
+/* Modal Popup Pilihan Varian */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 1rem;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-subjudul {
+    font-size: 0.9rem;
+    color: #7a685d;
+    margin: 0.3rem 0 1rem;
+}
+
+.pilihan-varian {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.btn-opsi-varian {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background-color: #faf6f0;
+    border: 1.5px solid #dfd3c3;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #231712;
+    transition: all 0.2s;
+}
+
+.btn-opsi-varian:hover {
+    border-color: #3e2723;
+    background-color: #f0e6d8;
+}
+
+.btn-tutup-modal {
+    width: 100%;
+    padding: 0.65rem;
+    background-color: #e8dcd0;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #3e2723;
+    cursor: pointer;
+}

@@ -3,61 +3,69 @@ let daftarMenu = [];
 
 // Ambil data dari menu.json saat halaman dimuat
 fetch("menu.json")
-    .then((respone) => respone.json())
+    .then((response) => response.json())
     .then((data) => {
         daftarMenu = data;
-        segarkanTampilanMenu(); // Cetak kartu menu setelah data JSON selesai dibaca
+        segarkanTampilanMenu();
     })
     .catch((error) => {
-        console.error("Gagal memuat menu.json:", error)
+        console.error("Gagal memuat menu.json:", error);
     });
 
-//2. Tangkap wadah menu dari HTML
+// 2. Tangkap wadah menu dari HTML
 const wadahMenu = document.getElementById("wadah-menu");
 let kategoriSaatIni = "semua";
 let keranjang = [];
 
-//3. Fungsi untuk mencetak menu ke HTML
+// 3. Fungsi untuk mencetak menu ke HTML
 function tampilkanMenu(dataYangDitampilkan) {
-    wadahMenu.innerHTML ="";
+    wadahMenu.innerHTML = "";
 
-    // Looping setiap item menu
     dataYangDitampilkan.forEach((menu) => {
         const kartu = document.createElement("div");
         kartu.classList.add("kartu-menu");
 
-        // Cek apakah menu ini sudah ada di keranjang
-        const itemDiKeranjang = keranjang.find((item) => item.id === menu.id);
-
-        //Jika sudah ada di keranjang, tampilakn tombol [- jumlah +], jika belum
         let tombolAksiHTML = "";
-        if (itemDiKeranjang) {
+        if (menu.varian) {
             tombolAksiHTML = `
-                <div class="kontrol-jumlah-menu">
-                    <button type="button" onclick="ubahJumlahById(${menu.id}, -1)">-</button>
-                    <span>${itemDiKeranjang.jumlah}</span>
-                    <button type="button" onclick="ubahJumlahById(${menu.id}, 1)">+</button>
-                </div>
+                <button type="button" onclick="bukaModalVarian(${menu.id})">Pilih Varian & Pesan</button>
             `;
         } else {
-            tombolAksiHTML = `
-                <button type="button" onclick="tambahKeKeranjang(${menu.id})">Tambah Ke Keranjang</button>
-            `;
+            const kodeItem = `${menu.id}-default`;
+            const itemDiKeranjang = keranjang.find((item) => item.kodeItem === kodeItem);
+
+            if (itemDiKeranjang) {
+                tombolAksiHTML = `
+                    <div class="kontrol-jumlah-menu">
+                        <button type="button" onclick="ubahJumlah('${kodeItem}', -1)">-</button>
+                        <span>${itemDiKeranjang.jumlah}</span>
+                        <button type="button" onclick="ubahJumlah('${kodeItem}', 1)">+</button>
+                    </div>
+                `;
+            } else {
+                tombolAksiHTML = `
+                    <button type="button" onclick="tambahKeKeranjang(${menu.id}, null, ${menu.harga})">Tambah ke Keranjang</button>
+                `;
+            }
         }
 
-        //Isi struktur dalam kartu
+        const labelHarga = menu.varian
+            ? `Mulai Rp ${(menu.harga * 1000).toLocaleString("id-ID")}`
+            : `Rp ${(menu.harga * 1000).toLocaleString("id-ID")}`;
+
         kartu.innerHTML = `
             <h3>${menu.nama}</h3>
             <p>${menu.deskripsi}</p>
-            <p>Harga: Rp ${(menu.harga * 1000).toLocaleString("id-ID")}</p>
-            ${tombolAksiHTML}
+            <p>Harga: ${labelHarga}</p>
+            <div id="aksi-menu-${menu.id}">
+                ${tombolAksiHTML}
+            </div>
         `;
 
         wadahMenu.appendChild(kartu);
-    }); 
+    });
 }
 
-// Fungsi bantu untuk memperbarui tampilan menu sesuai filter kategori yang sedang aktif
 function segarkanTampilanMenu() {
     if (kategoriSaatIni === "semua") {
         tampilkanMenu(daftarMenu);
@@ -67,10 +75,7 @@ function segarkanTampilanMenu() {
     }
 }
 
-    // Jalankan fuingsi pertama kali saat halaman dibuka
-    segarkanTampilanMenu(daftarMenu);
-
-//4. Fitur FIlter Kategori Menu
+// 4. Fitur Filter Kategori Menu
 const tombolKategori = document.querySelectorAll(".kategori-filter button");
 
 tombolKategori.forEach((tombol) => {
@@ -79,36 +84,83 @@ tombolKategori.forEach((tombol) => {
         segarkanTampilanMenu();
     });
 });
-    
 
-//5. Logika Keranjang Pesanan, Catatan Per Item, & Kalkulator Total
-function tambahKeKeranjang(idMenu) {
+// Fitur Popup Modal Pilihan Hot / Ice
+function bukaModalVarian(idMenu) {
+    const menu = daftarMenu.find((item) => item.id === idMenu);
+    if (!menu || !menu.varian) return;
+
+    document.getElementById("modal-nama-menu").textContent = menu.nama;
+    const wadahPilihan = document.getElementById("wadah-pilihan-varian");
+    wadahPilihan.innerHTML = "";
+
+    const daftarHarga = Object.values(menu.varian);
+    const hargaDasar = Math.min(...daftarHarga);
+
+    for (const [namaVarian, hargaVarian] of Object.entries(menu.varian)) {
+        const selisih = hargaVarian - hargaDasar;
+        const teksSelisih = selisih > 0 ? ` (+Rp ${(selisih * 1000).toLocaleString("id-ID")})` : "";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.classList.add("btn-opsi-varian");
+        btn.innerHTML = `
+            <span>${namaVarian}${teksSelisih}</span>
+            <strong>Rp ${(hargaVarian * 1000).toLocaleString("id-ID")}</strong>
+        `;
+        btn.onclick = () => {
+            tambahKeKeranjang(menu.id, namaVarian, hargaVarian);
+            tutupModalVarian();
+        };
+        wadahPilihan.appendChild(btn);
+    }
+
+    document.getElementById("modal-varian").classList.remove("hidden");
+}
+
+function tutupModalVarian() {
+    document.getElementById("modal-varian").classList.add("hidden");
+}
+
+// 5. Logika Keranjang Pesanan, Catatan Per Item, & Kalkulator Total
+function tambahKeKeranjang(idMenu, namaVarian, hargaFinal) {
     const menuDipilih = daftarMenu.find((item) => item.id === idMenu);
-    const itemDiKeranjang = keranjang.find((item) => item.id === idMenu);
+    const kodeItem = namaVarian ? `${idMenu}-${namaVarian}` : `${idMenu}-default`;
+    const namaTampil = namaVarian ? `${menuDipilih.nama} (${namaVarian})` : menuDipilih.nama;
+
+    const itemDiKeranjang = keranjang.find((item) => item.kodeItem === kodeItem);
 
     if (itemDiKeranjang) {
         itemDiKeranjang.jumlah += 1;
     } else {
-        // Tambahkan properti catatan kosong untuk tiap item
-        keranjang.push({ ...menuDipilih, jumlah: 1, catatanItem: "" });
+        keranjang.push({
+            kodeItem: kodeItem,
+            id: idMenu,
+            nama: namaTampil,
+            harga: hargaFinal,
+            jumlah: 1,
+            catatanItem: ""
+        });
     }
 
     perbaruiTampilanKeranjang();
-    segarkanTampilanMenu();
+    if (!namaVarian) segarkanTampilanMenu();
 }
 
-function ubahJumlahById(idMenu, perubahan) {
-    const index = keranjang.findIndex((item) => item.id === idMenu);
+function ubahJumlah(kodeItem, perubahan) {
+    const index = keranjang.findIndex((item) => item.kodeItem === kodeItem);
     if (index === -1) return;
 
-    if (keranjang[index].jumlah + perubahan >0) {
+    const adalahMenuTanpaVarian = kodeItem.endsWith("-default");
+
+    if (keranjang[index].jumlah + perubahan > 0) {
         keranjang[index].jumlah += perubahan;
     } else {
         keranjang.splice(index, 1);
     }
 
     perbaruiTampilanKeranjang();
-    segarkanTampilanMenu();
+    if (adalahMenuTanpaVarian) segarkanTampilanMenu();
 }
 
 function simpanCatatanItem(index, teksCatatan) {
@@ -127,8 +179,9 @@ function perbaruiTampilanKeranjang() {
         totalHargaEl.textContent = "0";
         return;
     }
+
     keranjang.forEach((item, index) => {
-        const subtotal = (item.harga *1000) * item.jumlah;
+        const subtotal = (item.harga * 1000) * item.jumlah;
         totalBayar += subtotal;
 
         const li = document.createElement("li");
@@ -137,55 +190,55 @@ function perbaruiTampilanKeranjang() {
             <div class="baris-atas-keranjang">
                 <span><strong>${item.nama}</strong> - Rp ${subtotal.toLocaleString("id-ID")}</span>
                 <div class="kontrol-jumlah">
-                    <button type="button" onclick="ubahJumlahById(${item.id}, -1)">-</button>
+                    <button type="button" onclick="ubahJumlah('${item.kodeItem}', -1)">-</button>
                     <span>${item.jumlah}</span>
-                    <button type="button" onclick="ubahJumlahById(${item.id}, 1)">+</button>
+                    <button type="button" onclick="ubahJumlah('${item.kodeItem}', 1)">+</button>
                 </div>
             </div>
             <input
                 type="text"
                 class="input-catatan-item"
-                placeholder="catatan menu ini... (misal: less sugar / es sedikit)..."
+                placeholder="Catatan menu ini (misal: less sugar / es sedikit)..."
                 value="${item.catatanItem}"
                 oninput="simpanCatatanItem(${index}, this.value)"
             >
-         `;
+        `;
         daftarKeranjangEl.appendChild(li);
     });
 
     totalHargaEl.textContent = totalBayar.toLocaleString("id-ID");
 }
 
-//6. Fitur Kirim Rincian pesanan ke WhatsApp
+// 6. Fitur Kirim Rincian Pesanan ke WhatsApp
 const btnWhatsapp = document.getElementById("btn-whatsapp");
 
 btnWhatsapp.addEventListener("click", () => {
     if (keranjang.length === 0) {
-        alert("keranjang masih kosong! pilih menu terlebih dahulu.");
+        alert("Keranjang masih kosong! Pilih menu terlebih dahulu.");
         return;
     }
 
-    const namaPemesan = document.getElementById("nama-pemesan").value || "pelanggan";
+    const namaPemesan = document.getElementById("nama-pemesan").value || "Pelanggan";
     const catatan = document.getElementById("catatan-pesanan").value || "-";
 
-    let teksPesan = `halo *20 Kopi Kaliurang*, saya mau pesan:\n\n`;
+    let teksPesan = `Halo *20 Kopi Kaliurang*, saya mau pesan:\n\n`;
     let totalBayar = 0;
 
     keranjang.forEach((item, i) => {
         const subtotal = (item.harga * 1000) * item.jumlah;
         totalBayar += subtotal;
-        teksPesan += `${i + 1}. ${item.nama} (${item.jumlah}x) = Rp${subtotal.toLocaleString("id-ID")}\n`;
-        
+        teksPesan += `${i + 1}. ${item.nama} (${item.jumlah}x) = Rp ${subtotal.toLocaleString("id-ID")}\n`;
+
         if (item.catatanItem.trim() !== "") {
-            teksPesan += `  _Catatan: ${item.catatanItem}_\n`;
+            teksPesan += `   _Catatan: ${item.catatanItem}_\n`;
         }
     });
 
     teksPesan += `\n*Total Bayar: Rp ${totalBayar.toLocaleString("id-ID")}*\n`;
     teksPesan += `Nama Pemesan: ${namaPemesan}\n`;
-    teksPesan += `No. Meja / catatan: ${catatan}`;
+    teksPesan += `No. Meja / Tipe: ${catatan}`;
 
-    const nomorTujuan = "/no wa";
+    const nomorTujuan = "/6281355350583";
     const urlWhatsApp = "https://wa.me" + nomorTujuan + "?text=" + encodeURIComponent(teksPesan);
 
     window.open(urlWhatsApp, "_blank");
